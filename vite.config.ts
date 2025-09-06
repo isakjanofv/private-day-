@@ -1,66 +1,68 @@
-import { defineConfig } from 'vite'
-import type { Plugin } from 'vite'
-import path from 'path'
-import react from '@vitejs/plugin-react'
-import { viteSingleFile } from "vite-plugin-singlefile"
-import tailwindcss from '@tailwindcss/vite'
 
+  import { defineConfig } from 'vite';
+  import react from '@vitejs/plugin-react-swc';
+  import path from 'path';
 
-/**
- * A custom Vite plugin to automatically remove version specifiers from import statements.
- * For example:
- *   import { Slot } from "@radix-ui/react-slot@1.1.2";
- * becomes:
- *   import { Slot } from "@radix-ui/react-slot";
- */
-
-function removeVersionSpecifiers(): Plugin {
-  const VERSION_PATTERN = /@\d+\.\d+\.\d+/;
-
-  return {
-    name: 'remove-version-specifiers',
-
-    resolveId(id: string, importer) {
-      if (VERSION_PATTERN.test(id)) {
-        const cleanId= id.replace(VERSION_PATTERN, '');
-        return this.resolve(cleanId, importer, { skipSelf: true });
-      }
-      return null;
+  export default defineConfig({
+    plugins: [react()],
+    resolve: {
+      extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
+      alias: {
+        'vaul@1.1.2': 'vaul',
+        'sonner@2.0.3': 'sonner',
+        'recharts@2.15.2': 'recharts',
+        'react-resizable-panels@2.1.7': 'react-resizable-panels',
+        'react-hook-form@7.55.0': 'react-hook-form',
+        'react-day-picker@8.10.1': 'react-day-picker',
+        'next-themes@0.4.6': 'next-themes',
+        'lucide-react@0.487.0': 'lucide-react',
+        'input-otp@1.4.2': 'input-otp',
+        'figma:asset/fbaefe2825955d470e77f68a4dd84d68d962599b.png': path.resolve(__dirname, './src/assets/fbaefe2825955d470e77f68a4dd84d68d962599b.png'),
+        'figma:asset/f7797fdb3ea663fe5713c9244846f0ccc7e9b267.png': path.resolve(__dirname, './src/assets/f7797fdb3ea663fe5713c9244846f0ccc7e9b267.png'),
+        'figma:asset/eb71a45bb9f3d08ace63ec47b966c8b0f5dcbed1.png': path.resolve(__dirname, './src/assets/eb71a45bb9f3d08ace63ec47b966c8b0f5dcbed1.png'),
+        'figma:asset/ea905dca512369d220aa435547b190500ef27c06.png': path.resolve(__dirname, './src/assets/ea905dca512369d220aa435547b190500ef27c06.png'),
+        'figma:asset/e654dcd247d0b6bca931259a67b2c604ee0ad2aa.png': path.resolve(__dirname, './src/assets/e654dcd247d0b6bca931259a67b2c604ee0ad2aa.png'),
+        'figma:asset/bbf3cb046228cd4944c5a70eaaf77e4c846fc311.png': path.resolve(__dirname, './src/assets/bbf3cb046228cd4944c5a70eaaf77e4c846fc311.png'),
+        'figma:asset/ac87db3b62b60e6f679a297949b3130f64b8384b.png': path.resolve(__dirname, './src/assets/ac87db3b62b60e6f679a297949b3130f64b8384b.png'),
+        'figma:asset/5831822065d669e75a9269aa92acea69f4668b68.png': path.resolve(__dirname, './src/assets/5831822065d669e75a9269aa92acea69f4668b68.png'),
+        'embla-carousel-react@8.6.0': 'embla-carousel-react',
+        'cmdk@1.1.1': 'cmdk',
+        'class-variance-authority@0.7.1': 'class-variance-authority',
+        '@radix-ui/react-tooltip@1.1.8': '@radix-ui/react-tooltip',
+        '@radix-ui/react-toggle@1.1.2': '@radix-ui/react-toggle',
+        '@radix-ui/react-toggle-group@1.1.2': '@radix-ui/react-toggle-group',
+        '@radix-ui/react-tabs@1.1.3': '@radix-ui/react-tabs',
+        '@radix-ui/react-switch@1.1.3': '@radix-ui/react-switch',
+        '@radix-ui/react-slot@1.1.2': '@radix-ui/react-slot',
+        '@radix-ui/react-slider@1.2.3': '@radix-ui/react-slider',
+        '@radix-ui/react-separator@1.1.2': '@radix-ui/react-separator',
+        '@radix-ui/react-select@2.1.6': '@radix-ui/react-select',
+        '@radix-ui/react-scroll-area@1.2.3': '@radix-ui/react-scroll-area',
+        '@radix-ui/react-radio-group@1.2.3': '@radix-ui/react-radio-group',
+        '@radix-ui/react-progress@1.1.2': '@radix-ui/react-progress',
+        '@radix-ui/react-popover@1.1.6': '@radix-ui/react-popover',
+        '@radix-ui/react-navigation-menu@1.2.5': '@radix-ui/react-navigation-menu',
+        '@radix-ui/react-menubar@1.1.6': '@radix-ui/react-menubar',
+        '@radix-ui/react-label@2.1.2': '@radix-ui/react-label',
+        '@radix-ui/react-hover-card@1.1.6': '@radix-ui/react-hover-card',
+        '@radix-ui/react-dropdown-menu@2.1.6': '@radix-ui/react-dropdown-menu',
+        '@radix-ui/react-dialog@1.1.6': '@radix-ui/react-dialog',
+        '@radix-ui/react-context-menu@2.2.6': '@radix-ui/react-context-menu',
+        '@radix-ui/react-collapsible@1.1.3': '@radix-ui/react-collapsible',
+        '@radix-ui/react-checkbox@1.1.4': '@radix-ui/react-checkbox',
+        '@radix-ui/react-avatar@1.1.3': '@radix-ui/react-avatar',
+        '@radix-ui/react-aspect-ratio@1.1.2': '@radix-ui/react-aspect-ratio',
+        '@radix-ui/react-alert-dialog@1.1.6': '@radix-ui/react-alert-dialog',
+        '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
+        '@': path.resolve(__dirname, './src'),
+      },
     },
-  }
-}
-
-
-/**
- * A custom Vite plugin to resolve imports with the "figma:assets/" prefix.
- */
-function figmaAssetsResolver(): Plugin {
-  const FIGMA_ASSETS_PREFIX = 'figma:asset/';
-
-  return {
-    name: 'figma-assets-resolver',
-
-    resolveId(id: string) {
-      if (id.startsWith(FIGMA_ASSETS_PREFIX)) {
-        const assetPath = id.substring(FIGMA_ASSETS_PREFIX.length);
-        return path.resolve(__dirname, './src/assets', assetPath);
-      }
-      return null;
+    build: {
+      target: 'esnext',
+      outDir: 'build',
     },
-  };
-}
-
-
-const produceSingleFile = process.env.SINGLE_FILE === 'true'
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [
-    react(), 
-    tailwindcss(), 
-    figmaAssetsResolver(), 
-    removeVersionSpecifiers(), 
-    ...(produceSingleFile ? [viteSingleFile()] : [])
-  ],
-})
-
+    server: {
+      port: 3000,
+      open: true,
+    },
+  });
